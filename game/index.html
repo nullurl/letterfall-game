@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — spell words, watch them fall</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="brand">
+      <h1>LETTERFALL</h1>
+      <p>spell words &middot; watch them fall</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">SCORE</span><span class="num" id="score">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="num" id="best">0</span></div>
+      <div class="stat"><span class="label">STREAK</span><span class="num small" id="streak">no streak</span></div>
+      <div class="stat time"><span class="label">TIME</span><span class="num" id="time">1:30</span></div>
+    </div>
+  </header>
+  <div id="timebar-wrap"><div id="timebar"></div></div>
+
+  <div id="wordbar">
+    <span id="wordtext">Drag across letters to spell a word</span>
+    <span id="wordpoints"></span>
+  </div>
+  <div class="actions">
+    <button id="btn-submit" type="button">Submit word (Enter)</button>
+    <button id="btn-clear" type="button">Clear (Esc)</button>
+    <button id="btn-new" type="button">New game</button>
+    <button id="btn-sound" type="button">Sound: on</button>
+  </div>
+
+  <div id="grid" aria-label="Letter grid"></div>
+  <p id="banner" class="banner info">Spell a word, then press Enter or Submit.</p>
+  <div id="found" aria-label="Words found"></div>
+  <p class="help">Drag across touching letters (any direction) &middot; 3+ letters &middot; valid words pop, tiles fall, new letters rain in &middot; falling tiles that spell a word on their own score double &middot; P pause &middot; M mute</p>
+</div>
+
+<div id="overlay-title" class="overlay">
+  <div class="panel">
+    <h2>LETTERFALL</h2>
+    <p class="tagline">The word game where letters fall into place.</p>
+    <div class="howto">
+      <p><strong>1. Spell.</strong> Drag across touching letters — any direction — to spell a word of 3 or more letters. Press Enter or Submit.</p>
+      <p><strong>2. Watch them fall.</strong> Your word pops, the tiles above drop down, and fresh letters rain in from the top.</p>
+      <p><strong>3. Catch the cascade.</strong> If the falling tiles spell a word all by themselves, it clears on its own for <strong>double points</strong>. Chain valid words without a miss to raise your multiplier.</p>
+      <p><strong>90 seconds.</strong> Score as much as you can. Longer words and rare letters pay more.</p>
+    </div>
+    <p class="controls">Mouse: drag to spell &middot; Keyboard: arrows move, Space adds a letter, Enter submits, Esc clears, P pauses, M mutes</p>
+    <button id="btn-start" type="button" class="big">Start playing</button>
+  </div>
+</div>
+
+<div id="overlay-pause" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+    <p class="tagline">The clock is stopped. The letters are waiting.</p>
+    <button id="btn-resume" type="button" class="big">Resume (P)</button>
+  </div>
+</div>
+
+<div id="overlay-over" class="overlay hidden">
+  <div class="panel">
+    <h2>Time&rsquo;s up!</h2>
+    <p class="final-score"><span id="final-score">0</span> points</p>
+    <p class="final-grade" id="final-grade">Wordsmith</p>
+    <p class="final-stats"><span id="final-words">0</span> words found &middot; best word <span id="final-best-word">&mdash;</span> &middot; best score <span id="final-best">0</span></p>
+    <button id="btn-again" type="button" class="big">Play again (Space)</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
